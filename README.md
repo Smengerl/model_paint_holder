@@ -45,7 +45,7 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 | `./print/stl/citadel_color.stl`          | <img src="./print/png/citadel_color.png" alt="Citadel color holder" width="300"/> | Citadel Color |
 | `./print/stl/connector_bottom_cap.stl`          | <img src="./print/png/connector_bottom_cap.png" alt="Bottom part of connector for 4 colors" width="300"/> | Bottom part of connector for 4 paints (fix with M3×25mm screws to 4-paint top cap)|
 | `./print/stl/connector_top_cap.stl`          | <img src="./print/png/connector_top_cap.png" alt="Top part of connector for 4 colors" width="300"/> | Top part of connector for 4 paints |
-| `./print/stl/conector_level.stl`          | <img src="./print/png/connector_level.png" alt="Connector to mount colors in different levels" width="300"/> | Connector to mount paints in different levels (fix with M3×20mm screws to two paint top cap)|
+| `./print/stl/connector_level.stl`          | <img src="./print/png/connector_level.png" alt="Connector to mount colors in different levels" width="300"/> | Connector to mount paints in different levels (fix with M3×20mm screws to two paint top cap)|
 | `./print/stl/connector_end.stl`          | <img src="./print/png/connector_end.png" alt="Two color top cap" width="300"/> | Two paint top cap (fix with M3×16mm screws) |
 
 ### Printing Settings
@@ -54,6 +54,24 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 - Maximum 20% infill or no infill for paint holders with 2 perimeters to save filament
 - 100% infill recommended for connectors
 - Supports are only needed for the paint holders at the 1mm deep recesses on the underside where the flat side of the caps sits
+
+### Print time and material
+
+**Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PETG. Holders: 20 % grid infill with supports (tree, auto). Connectors: 100 % infill (zig-zag), no supports.
+
+The STL files are already turned into print orientation: load them as they are (the picture shows each part on the bed). Times and weights are slicer estimates, not measured prints.
+
+**Per piece (quantity depends on your layout)**
+
+| Part | On the print bed | Qty | Orientation | Time each | Weight each |
+| ---- | ---------------- | --- | ----------- | --------- | ----------- |
+| `revell_color.stl` | <img src="print/png/revell_color.png" width="200"/> | 1 | as loaded, enable supports | 47 min | 16 g |
+| `revell_email_color.stl` | <img src="print/png/revell_email_color.png" width="200"/> | 1 | as loaded, enable supports | 47 min | 14 g |
+| `citadel_color.stl` | <img src="print/png/citadel_color.png" width="200"/> | 1 | as loaded, enable supports | 50 min | 12 g |
+| `connector_top_cap.stl` | <img src="print/png/connector_top_cap.png" width="200"/> | 1 | as loaded | 16 min | 1.2 g |
+| `connector_bottom_cap.stl` | <img src="print/png/connector_bottom_cap.png" width="200"/> | 1 | as loaded | 16 min | 1.0 g |
+| `connector_level.stl` | <img src="print/png/connector_level.png" width="200"/> | 1 | as loaded | 15 min | 1.1 g |
+| `connector_end.stl` | <img src="print/png/connector_end.png" width="200"/> | 1 | as loaded | 12 min | 0.6 g |
 
 ## Standard Hardware
 
