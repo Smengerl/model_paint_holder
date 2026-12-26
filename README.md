@@ -76,7 +76,7 @@ The STL files are already turned into print orientation: load them as they are (
 ## Standard Hardware
 
 - M3×16mm cylinder head screws: 2 per end connector (`connector_end`), one for each of the two modules
-- M3×20mm cylinder head screws
+- M3×20mm cylinder head screws: 4 per level connector (`connector_level`), two screwed upwards into the upper left and upper right holder and two screwed downwards into the lower left and lower right holder
 - M3×25mm cylinder head screws: 1 per bottom cap (`connector_bottom_cap`); this one screw holds a group of four modules together with its top cap
 
 ## Assembly
@@ -85,7 +85,7 @@ The STL files are already turned into print orientation: load them as they are (
 - Place top caps on adjacent modules at the same level. 
 - Screw groups of four from below using the corresponding bottom cap with M3×25mm screws. 
 - Screw two adjacent modules at the edge with M3×16mm screws. 
-- Screw the level connectors with M3×20mm screws. 
+- Screw each level connector with four M3×20mm screws: two upwards into the upper left and upper right holder, two downwards into the lower left and lower right holder. 
 
 
 See the video below as an example: 
