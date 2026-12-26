@@ -41,17 +41,17 @@ Refer to the `print/stl/` and `print/png/` folders for all printable parts and p
 | Filename | Thumbnail | Notes |
 | -------- | --------  | ----- | 
 | `./print/stl/revell_color.stl`          | <img src="./print/png/revell_color.png" alt="Revell color holder" width="300"/> | Revell Color |
-| `./print/stl/revell_email_color.stl`          | <img src="./print/png/revell_email_color.png" alt="Citadel color holder" width="300"/> | Revell Email Color |
+| `./print/stl/revell_email_color.stl`          | <img src="./print/png/revell_email_color.png" alt="Revell Email Color holder" width="300"/> | Revell Email Color |
 | `./print/stl/citadel_color.stl`          | <img src="./print/png/citadel_color.png" alt="Citadel color holder" width="300"/> | Citadel Color |
-| `./print/stl/connector_bottom_cap.stl`          | <img src="./print/png/connector_bottom_cap.png" alt="Bottom part of connector for 4 colors" width="300"/> | Bottom part of connector for 4 paints (fix with M3×25mm screws to 4-paint top cap)|
+| `./print/stl/connector_bottom_cap.stl`          | <img src="./print/png/connector_bottom_cap.png" alt="Bottom part of connector for 4 colors" width="300"/> | Bottom part of connector for 4 paints (one M3×20mm screw into the 4-paint top cap)|
 | `./print/stl/connector_top_cap.stl`          | <img src="./print/png/connector_top_cap.png" alt="Top part of connector for 4 colors" width="300"/> | Top part of connector for 4 paints |
-| `./print/stl/connector_level.stl`          | <img src="./print/png/connector_level.png" alt="Connector to mount colors in different levels" width="300"/> | Connector to mount paints in different levels (fix with M3×20mm screws to two paint top cap)|
+| `./print/stl/connector_level.stl`          | <img src="./print/png/connector_level.png" alt="Connector to mount colors in different levels" width="300"/> | Connector to mount paints in different levels (M3×16mm screws into the lower holders, M3×25mm screws into a two-paint top cap on the upper holders)|
 | `./print/stl/connector_end.stl`          | <img src="./print/png/connector_end.png" alt="Two color top cap" width="300"/> | Two paint top cap (fix with M3×16mm screws) |
 
 ### Printing Settings
 
 - Connectors should be printed with the flat top (if present) facing down
-- Maximum 20% infill or no infill for paint holders with 2 perimeters to save filament
+- Paint holders: 2 perimeters and at most 20% infill (no infill works too) to save filament
 - 100% infill recommended for connectors
 - Supports are only needed for the paint holders at the 1mm deep recesses on the underside where the flat side of the caps sits
 
@@ -75,18 +75,37 @@ The STL files are already turned into print orientation: load them as they are (
 
 ## Standard Hardware
 
-- M3×16mm cylinder head screws: 2 per end connector (`connector_end`), one for each of the two modules
-- M3×20mm cylinder head screws: 4 per level connector (`connector_level`), two screwed upwards into the upper left and upper right holder and two screwed downwards into the lower left and lower right holder
-- M3×25mm cylinder head screws: 1 per bottom cap (`connector_bottom_cap`); this one screw holds a group of four modules together with its top cap
+Cylinder head screws (socket head). All screws cut straight into the plastic, no nuts needed. Tool: 2.5 mm hex key.
+
+| Where | Screws |
+| ----- | ------ |
+| `connector_end` | 2 × M3×16mm, one for each of the two holders |
+| `connector_bottom_cap` with `connector_top_cap` | 1 × M3×20mm, holds a group of four holders |
+| `connector_level`, lower holders | 2 × M3×16mm |
+| `connector_level`, upper holders | 2 × M3×25mm, they reach into the `connector_end` on top of the upper holders (which then needs no M3×16mm screws of its own) |
+
+### Example: 2×3 holders with a 1×3 step behind them
+
+| Part | Qty |
+| ---- | --- |
+| Paint holders | 9 |
+| `connector_top_cap` and `connector_bottom_cap` | 2 each |
+| `connector_end` | 8 |
+| `connector_level` | 2 |
+| M3×16mm | 16 |
+| M3×20mm | 2 |
+| M3×25mm | 4 |
 
 ## Assembly
 
-- Place as many modules next to each other as needed and connect them using level connectors if desired. 
-- Place top caps on adjacent modules at the same level. 
-- Screw groups of four from below using the corresponding bottom cap with M3×25mm screws. 
-- Screw two adjacent modules at the edge with M3×16mm screws. 
-- Screw each level connector with four M3×20mm screws: two upwards into the upper left and upper right holder, two downwards into the lower left and lower right holder. 
+All screws are inserted from below.
 
+1. Place the holders of the lower level next to each other.
+2. Where four holders meet, put a `connector_top_cap` in from above. Where two holders meet at the outer edge, put in a `connector_end`. For a second level, use a `connector_level` instead on the side where the step goes.
+3. Screw the groups of four from below, each with a `connector_bottom_cap` and one M3×20mm screw.
+4. Screw the end connectors (M3×16mm) and the lower side of the level connectors (M3×16mm).
+5. Set the upper holders onto the level connectors and put `connector_end` pieces in from above.
+6. Screw the upper side of the level connectors with M3×25mm and the remaining end connectors with M3×16mm.
 
 See the video below as an example: 
 <img src="./print/assembly.gif" alt="Assembly animation">
