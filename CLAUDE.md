@@ -31,4 +31,5 @@ Each of the seven bodies has a print bed face stored in the design (check with `
 - Look at the pictures. A pale slanted veil over a picture is a Fusion display error: close the design without saving, open it again and repeat.
 - Check `git diff --stat`. If an STL changed, slice it again and update weight and print time in `README.md`.
 - If a part was added, removed or renamed, update the parts tables, screws and assembly in `README.md`.
+- The design contains no screws: `fusion_export.py ... bom` only lists the printed parts, check the screws against the holes.
 - The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
