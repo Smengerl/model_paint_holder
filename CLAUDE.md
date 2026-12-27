@@ -1,11 +1,19 @@
 # Modular Paint Holder
 
-## Keep the print files up to date
+## Where the files come from
 
-The files in `print/stl` and `print/png` are generated from the Fusion design `farbhalter V1` (project `modular_paint_holder`)
-with the [AutoExporter](https://github.com/Smengerl/fusion-exporter), expected next to this repository. Never edit them by hand.
+| Files | Source |
+| ----- | ------ |
+| `print/stl`, `print/png` | Fusion design `farbhalter V1`, [AutoExporter](#exporting-the-print-files) |
+| `print/zsb/full.png`, `print/rendering` | Fusion design `Assembly`, [AutoExporter](#exporting-the-pictures-of-the-assembly) |
+| `print/assembly.gif` | older animation, not in the designs: there is no storyboard yet |
+| `print/example_*.jpg` | photos |
 
-**Whenever a part changes in Fusion, export again** and commit the result.
+Both designs are in the Fusion project `modular_paint_holder`. The files are generated with the
+[AutoExporter](https://github.com/Smengerl/fusion-exporter), expected next to this repository. Never edit them by hand.
+**Whenever a part changes in Fusion, do both exports again** and commit the result.
+
+## Exporting the print files
 
 With `farbhalter V1` open and active in Fusion, run from the root of this repository:
 
@@ -18,18 +26,43 @@ Expected result: 7 STL files, 7 part pictures, `without_print_face` empty:
 
 `revell_color`, `revell_email_color`, `citadel_color`, `connector_top_cap`, `connector_bottom_cap`, `connector_level`, `connector_end`
 
-The same export in the dialog: **Export all parts to print**, chapter *Pictures*: width 800, height 600,
-visualization *Shaded, visible edges*, *Transparent background* off, assembly picture off.
+`--no-full` keeps `print/zsb/full.png` from being overwritten.
 
-Each of the seven bodies has a print bed face stored in the design (check with `fusion_export.py --doc "farbhalter V1" parts`).
+### Settings in `farbhalter V1`
 
-`print/zsb/full.png` is **not** part of this export: the arrangement it shows is in neither `farbhalter V1` nor `Assembly`.
-`--no-full` keeps it from being overwritten.
+- Each of the seven bodies has a print bed face and the material `PETG`. A new material also resets the colour.
+- Nearly all dimensions are in the first sketch `Skizze2`: `d68` and `d103` are the core holes for M3 (2.53 mm), `d69` and `d104` the
+  distance to the 3.6 mm clearance holes (0.535 mm). Change them together, so that the clearance holes stay at 3.6 mm.
+- `Durchgang_connector_level`: 3.3 mm clearance holes for the M3x25 screws that go through to `connector_end`.
+- `Kragen_connector_bottom_cap`: collar of 5.6 mm around the clearance hole (1.0 mm wall). The holders start 3.6 mm from its axis.
 
-### After the export
+## Exporting the pictures of the assembly
 
-- Look at the pictures. A pale slanted veil over a picture is a Fusion display error: close the design without saving, open it again and repeat.
-- Check `git diff --stat`. If an STL changed, slice it again and update weight and print time in `README.md`.
+`Assembly` contains the example from `README.md` (2x3 holders with a 1x3 step). Its printed parts are derived from
+`farbhalter V1`: after a change there, save it, then get the latest version in `Assembly`. With `Assembly` open and active, show
+the view `iso`, then run:
+
+```bash
+../fusion-exporter/fusion_export.py --doc Assembly export --out print \
+    --no-stl --no-png --no-zsb --width 800 --height 600 --visual shaded_edges \
+    --render-width 842 --render-height 632
+```
+
+Expected result: `print/zsb/full.png` and the renderings `iso`, `empty`, `below`.
+
+### Settings in `Assembly`
+
+- The design type is *Hybrid*: a pure assembly cannot contain the derived parts.
+- Excluded from print: screws and paints. The paints are simplified: diameters from the pockets of the holders, heights and shapes
+  from the photos. None of them is measured.
+- The upper holders sit 19 mm higher: their inner shoulder rests on the posts of `connector_level`.
+- Named views (`fusion_export.py --doc Assembly views`): `iso`, `empty` and `below` (both without paints).
+
+## After the export
+
+- Look at the pictures, then check `git diff --stat`. A pale slanted veil over a picture is a Fusion display error:
+  close the design without saving, open it again and repeat.
+- If an STL changed, slice it again and update weight and print time in `README.md`.
 - If a part was added, removed or renamed, update the parts tables, screws and assembly in `README.md`.
-- The design contains no screws: `fusion_export.py ... bom` only lists the printed parts, check the screws against the holes.
-- The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
+- Compare the example in `README.md` with `fusion_export.py --doc Assembly bom` (16 x M3x16, 2 x M3x20, 4 x M3x25).
+- The designs are kept read-only (limit of 10 editable documents). If you unlock one for a change, save and lock it again.
