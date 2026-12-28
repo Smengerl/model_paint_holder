@@ -114,7 +114,7 @@ All screws are inserted from below.
 5. Set the upper holders onto the level connectors and put `connector_end` pieces in from above.
 6. Screw the upper side of the level connectors with M3×25mm and the remaining end connectors with M3×16mm.
 
-See the video below as an example: 
+See the animation below as an example:
 <img src="./print/assembly.gif" alt="Assembly animation">
 
 ## Development

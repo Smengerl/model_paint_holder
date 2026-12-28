@@ -6,7 +6,7 @@
 | ----- | ------ |
 | `print/stl`, `print/png` | Fusion design `farbhalter V1`, [AutoExporter](#exporting-the-print-files) |
 | `print/zsb/full.png`, `print/rendering` | Fusion design `Assembly`, [AutoExporter](#exporting-the-pictures-of-the-assembly) |
-| `print/assembly.gif` | older animation, not in the designs: there is no storyboard yet |
+| `print/assembly.gif` | Fusion design `Assembly`, storyboard `Montage` in the workspace *Animation*, [video](#assembly-animation) |
 | `print/example_*.jpg` | photos |
 
 Both designs are in the Fusion project `modular_paint_holder`. The files are generated with the
@@ -57,6 +57,23 @@ Expected result: `print/zsb/full.png` and the renderings `iso`, `empty`, `below`
   from the photos. None of them is measured.
 - The upper holders sit 19 mm higher: their inner shoulder rests on the posts of `connector_level`.
 - Named views (`fusion_export.py --doc Assembly views`): `iso`, `empty` and `below` (both without paints).
+
+## Assembly animation
+
+`print/assembly.gif` is the storyboard `Montage` of the design `Assembly` (24 s, 800 x 600), published as a video and converted to GIF.
+It follows the assembly steps in `README.md`: if a step changes there, change the storyboard too.
+
+1. Open `Assembly`, switch to the workspace *Animation* and activate the storyboard `Montage`.
+2. Switch view recording **on** (*View*), otherwise the video ignores the camera moves. While it is on, do not zoom, pan or
+   orbit: each move is recorded.
+3. *Publish > Publish Video*: current storyboard, 800 x 600. Save as MP4 on the computer, outside this repository.
+4. Convert it from the root of this repository, with the path of the video instead of `holder.mp4`:
+
+   ```bash
+   ffmpeg -y -i holder.mp4 -vf "fps=10,split[a][b];[a]palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 print/assembly.gif
+   ```
+
+5. Close the design without saving.
 
 ## After the export
 
