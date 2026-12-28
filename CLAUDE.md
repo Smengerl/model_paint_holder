@@ -7,6 +7,7 @@
 | `print/stl`, `print/png` | Fusion design `farbhalter V1`, [AutoExporter](#exporting-the-print-files) |
 | `print/zsb/full.png`, `print/rendering` | Fusion design `Assembly`, [AutoExporter](#exporting-the-pictures-of-the-assembly) |
 | `print/assembly.gif` | Fusion design `Assembly`, storyboard `Montage` in the workspace *Animation*, [video](#assembly-animation) |
+| `print/fusion_export.f3z` | Fusion designs `Assembly` and `farbhalter V1`, [archive](#fusion-archive) |
 | `print/example_*.jpg` | photos |
 
 Both designs are in the Fusion project `modular_paint_holder`. The files are generated with the
@@ -83,3 +84,8 @@ It follows the assembly steps in `README.md`: if a step changes there, change th
 - If a part was added, removed or renamed, update the parts tables, screws and assembly in `README.md`.
 - Compare the example in `README.md` with `fusion_export.py --doc Assembly bom` (16 x M3x16, 2 x M3x20, 4 x M3x25).
 - The designs are kept read-only (limit of 10 editable documents). If you unlock one for a change, save and lock it again.
+
+## Fusion archive
+
+`print/fusion_export.f3z` is the complete design `Assembly` including the linked design `farbhalter V1` and the storyboard. Save the design first, wait until the
+upload is finished, then *File > Export*, type *f3z*, on the computer. Do not switch to another design until the file is there.
